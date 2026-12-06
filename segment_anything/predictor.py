@@ -214,6 +214,11 @@ class SamPredictor:
             raise RuntimeError("An image must be set with .set_image(...) before mask prediction.")
 
         if point_coords is not None:
+            if point_coords.ndim != 3 or point_coords.shape[-1] != 2:
+                raise ValueError("predict_torch expects point_coords with shape BxNx2. "
+                                 "For one prompt, add a batch dimension to coordinates and labels.")
+            if point_labels is None or point_labels.shape != point_coords.shape[:2]:
+                raise ValueError("point_labels must have shape BxN matching point_coords.")
             points = (point_coords, point_labels)
         else:
             points = None
