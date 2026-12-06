@@ -85,7 +85,8 @@ class SamAutomaticMaskGenerator:
             sampled in layer n is scaled down by crop_n_points_downscale_factor**n.
           point_grids (list(np.ndarray) or None): A list over explicit grids
             of points used for sampling, normalized to [0,1]. The nth grid in the
-            list is used in the nth crop layer. Exclusive with points_per_side.
+            list is used in the nth crop layer. Pass points_per_side=None to disable
+            the default grid, e.g. points_per_side=None, point_grids=[grid] for no crops.
           min_mask_region_area (int): If >0, postprocessing will be applied
             to remove disconnected regions and holes in masks with area smaller
             than min_mask_region_area. Requires opencv.
@@ -97,7 +98,7 @@ class SamAutomaticMaskGenerator:
 
         assert (points_per_side is None) != (
             point_grids is None
-        ), "Exactly one of points_per_side or point_grid must be provided."
+        ), "Provide exactly one grid source. Set points_per_side=None when passing point_grids."
         if points_per_side is not None:
             self.point_grids = build_all_layer_point_grids(
                 points_per_side,
