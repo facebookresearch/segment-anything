@@ -6,7 +6,9 @@ This **front-end only** React based web demo shows how to load a fixed image and
 
 ## Run the app
 
-Install Yarn
+Check your Node.js version with `node --version`. The demo depends on
+`copy-webpack-plugin@11`, which requires Node.js 14.15.0 or newer. If you are
+using Node.js 12, upgrade Node.js before installing Yarn.
 
 ```
 npm install --g yarn
