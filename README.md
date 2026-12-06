@@ -52,6 +52,8 @@ pip install opencv-python pycocotools matplotlib onnxruntime onnx
 
 ## <a name="GettingStarted"></a>Getting Started
 
+The released SAM predictor accepts foreground and background points, bounding boxes, and low-resolution mask inputs. Text prompts from the paper are unsupported by the released checkpoints and predictor.
+
 First download a [model checkpoint](#model-checkpoints). Then the model can be used in just a few lines to get masks from a given prompt:
 
 ```
