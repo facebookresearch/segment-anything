@@ -203,9 +203,9 @@ def main(args: argparse.Namespace) -> None:
     if not os.path.isdir(args.input):
         targets = [args.input]
     else:
-        targets = [
+        targets = sorted(
             f for f in os.listdir(args.input) if not os.path.isdir(os.path.join(args.input, f))
-        ]
+        )
         targets = [os.path.join(args.input, f) for f in targets]
 
     os.makedirs(args.output, exist_ok=True)
@@ -224,11 +224,11 @@ def main(args: argparse.Namespace) -> None:
         base = os.path.splitext(base)[0]
         save_base = os.path.join(args.output, base)
         if output_mode == "binary_mask":
-            os.makedirs(save_base, exist_ok=False)
+            os.makedirs(save_base, exist_ok=True)
             write_masks_to_folder(masks, save_base)
         else:
             save_file = save_base + ".json"
-            with open(save_file, "w") as f:
+            with open(save_file, "w", encoding="utf-8") as f:
                 json.dump(masks, f)
     print("Done!")
 
