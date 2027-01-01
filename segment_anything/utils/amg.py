@@ -286,6 +286,9 @@ def remove_small_regions(
         fill_labels = [i for i in range(n_labels) if i not in fill_labels]
         # If every region is below threshold, keep largest
         if len(fill_labels) == 0:
+            if len(sizes) == 1:
+                # Keeping the only island leaves the original mask unchanged.
+                return mask, False
             fill_labels = [int(np.argmax(sizes)) + 1]
     mask = np.isin(regions, fill_labels)
     return mask, True
