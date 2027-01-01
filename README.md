@@ -16,7 +16,7 @@ Please check out our new release on [**Segment Anything Model 2 (SAM 2)**](https
 
 [Alexander Kirillov](https://alexander-kirillov.github.io/), [Eric Mintun](https://ericmintun.github.io/), [Nikhila Ravi](https://nikhilaravi.com/), [Hanzi Mao](https://hanzimao.me/), Chloe Rolland, Laura Gustafson, [Tete Xiao](https://tetexiao.com), [Spencer Whitehead](https://www.spencerwhitehead.com/), Alex Berg, Wan-Yen Lo, [Piotr Dollar](https://pdollar.github.io/), [Ross Girshick](https://www.rossgirshick.info/)
 
-[[`Paper`](https://ai.meta.com/research/publications/segment-anything/)] [[`Project`](https://aidemos.meta.com/segment-anything/)] [[`Demo`](https://aidemos.meta.com/segment-anything/)] [[`Dataset`](https://ai.meta.com/datasets/segment-anything/)] [[`Blog`](https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/)] [[`BibTeX`](#citing-segment-anything)]
+[[`Paper`](https://ai.meta.com/research/publications/segment-anything/)] [[`Project`](https://aidemos.meta.com/segment-anything/)] [[`SAM 3 Demo`](https://aidemos.meta.com/segment-anything/)] [[`Dataset`](https://ai.meta.com/datasets/segment-anything/)] [[`Blog`](https://ai.meta.com/blog/segment-anything-foundation-model-image-segmentation/)] [[`BibTeX`](#citing-segment-anything)]
 
 ![SAM design](assets/model_diagram.png?raw=true)
 
@@ -86,7 +86,7 @@ See the examples notebooks on [using SAM with prompts](/notebooks/predictor_exam
 
 ## ONNX Export
 
-SAM's lightweight mask decoder can be exported to ONNX format so that it can be run in any environment that supports ONNX runtime, such as in-browser as showcased in the [demo](https://aidemos.meta.com/segment-anything/). Export the model with
+SAM's lightweight mask decoder can be exported to ONNX format so that it can be run in any environment that supports ONNX runtime, such as in-browser as showcased in the [SAM 1 ONNX demo](https://github.com/facebookresearch/segment-anything/tree/main/demo). Export the model with
 
 ```
 python scripts/export_onnx_model.py --checkpoint <path/to/checkpoint> --model-type <model_type> --output <path/to/output>
